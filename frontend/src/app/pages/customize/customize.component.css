@@ -1,0 +1,457 @@
+/* ═══════════════════════════════════════════════════════
+   Customization Wizard Page Styles
+   Split layout: wizard steps (left) + preview (right)
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Page Layout: Two-panel split ── */
+.customize-page {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  min-height: 100vh;
+  padding-top: 5rem;
+}
+
+/* ── Wizard Panel (Left) ── */
+.wizard-panel {
+  padding: 2rem 3rem;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+/* ── Step Progress Bar ── */
+.step-progress {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  padding: 0 0.5rem;
+}
+
+.step-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  z-index: 2;
+}
+
+.step-dot.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--bg-primary);
+  box-shadow: 0 0 20px rgba(201, 169, 110, 0.3);
+}
+
+.step-dot.completed {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  color: var(--bg-primary);
+}
+
+.step-line {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  background: var(--border-subtle);
+  z-index: 1;
+  transform: translateY(-50%);
+}
+
+.step-line-fill {
+  height: 100%;
+  background: var(--color-primary);
+  transition: width var(--transition-slow);
+  border-radius: 1px;
+}
+
+/* ── Step Content ── */
+.step-content {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.step-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.step-desc {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+/* ── Option Cards Grid ── */
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.material-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.shape-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stone-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.option-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-align: center;
+}
+
+.option-card:hover {
+  border-color: var(--border-active);
+  background: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.option-card.selected {
+  border-color: var(--color-primary);
+  background: rgba(201, 169, 110, 0.06);
+  box-shadow: var(--shadow-gold);
+}
+
+.option-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.option-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.option-card p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ── Material Swatch ── */
+.color-swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin: 0 auto 0.75rem;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+/* ── Stone Colors ── */
+.stone-colors {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.stone-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ── Stone Options Panel ── */
+.stone-options {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.color-picker {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.color-option {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.color-option:hover,
+.color-option.selected {
+  border-color: var(--color-primary);
+  transform: scale(1.15);
+  box-shadow: 0 0 12px rgba(201, 169, 110, 0.3);
+}
+
+/* ── Size Grid ── */
+.size-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.size-option {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+.size-option:hover {
+  border-color: var(--border-active);
+}
+
+.size-option.selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--bg-primary);
+}
+
+/* ── Font Options ── */
+.font-options {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.font-option {
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.font-option.selected {
+  border-color: var(--color-primary);
+  background: rgba(201, 169, 110, 0.06);
+}
+
+.font-name {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ── Upload Area ── */
+.upload-area {
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.upload-area:hover {
+  border-color: var(--color-primary);
+  background: rgba(201, 169, 110, 0.03);
+}
+
+.upload-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.fingerprint-preview {
+  text-align: center;
+  padding: 1rem;
+}
+
+.fingerprint-preview img {
+  max-width: 200px;
+  border-radius: var(--radius-md);
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--border-subtle);
+}
+
+/* ── Success Banner ── */
+.success-banner {
+  background: rgba(72, 187, 120, 0.1);
+  border: 1px solid rgba(72, 187, 120, 0.3);
+  color: #48BB78;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+
+/* ── Step Navigation ── */
+.step-nav {
+  display: flex;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ══ Preview Panel (Right) ══ */
+.preview-panel {
+  position: sticky;
+  top: 5rem;
+  height: calc(100vh - 5rem);
+  overflow-y: auto;
+  padding: 2rem;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border-subtle);
+}
+
+.preview-canvas {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.preview-placeholder {
+  text-align: center;
+}
+
+.jewellery-emoji {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 30px rgba(201, 169, 110, 0.3));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.material-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.material-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* ── Design Summary ── */
+.design-summary {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.design-summary h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.summary-label {
+  color: var(--text-muted);
+}
+
+/* ── Pricing Panel ── */
+.pricing-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.pricing-panel h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.price-row.total {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pricing-loading {
+  padding: 2rem;
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .customize-page {
+    grid-template-columns: 1fr;
+  }
+  .preview-panel {
+    position: static;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .option-grid, .material-grid, .stone-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .wizard-panel {
+    padding: 1.5rem;
+  }
+}

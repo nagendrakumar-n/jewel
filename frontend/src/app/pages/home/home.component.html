@@ -1,0 +1,90 @@
+<!-- ═══ Hero Section ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content animate-in">
+    <span class="hero-badge">✨ Handcrafted Luxury</span>
+    <h1 class="hero-title">
+      Design Your
+      <span class="gradient-text">Perfect Jewellery</span>
+    </h1>
+    <p class="hero-subtitle">
+      Customize every detail — material, shape, gemstones, engraving —
+      and see your creation come alive with real-time 3D preview.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/customize" class="btn btn-primary btn-lg">
+        Start Designing →
+      </a>
+      <a href="#how-it-works" class="btn btn-outline btn-lg">
+        How It Works
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-value">10K+</span>
+        <span class="stat-label">Designs Created</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value">50+</span>
+        <span class="stat-label">Material Options</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value">4.9★</span>
+        <span class="stat-label">Customer Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Jewellery Types Section ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-label">Collections</span>
+      <h2>What Will You Create?</h2>
+      <p class="text-muted text-lg">Choose your canvas and start crafting</p>
+    </div>
+    <div class="types-grid">
+      <a routerLink="/customize" class="type-card" *ngFor="let type of jewelleryTypes">
+        <span class="type-emoji">{{ type.emoji }}</span>
+        <h3>{{ type.name }}</h3>
+        <p>{{ type.desc }}</p>
+        <span class="type-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ How It Works Section ═══ -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-label">Process</span>
+      <h2>How It Works</h2>
+      <p class="text-muted text-lg">Four simple steps to your dream jewellery</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card" *ngFor="let step of steps">
+        <span class="step-icon">{{ step.icon }}</span>
+        <span class="step-num">{{ step.num }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA Section ═══ -->
+<section class="cta-section">
+  <div class="container text-center">
+    <h2>Ready to Create Something <span class="gradient-text">Extraordinary</span>?</h2>
+    <p class="text-muted text-lg" style="max-width:500px;margin:1rem auto 2rem">
+      Your perfect piece of jewellery is just a few clicks away.
+    </p>
+    <a routerLink="/customize" class="btn btn-primary btn-lg">
+      Start Your Design →
+    </a>
+  </div>
+</section>

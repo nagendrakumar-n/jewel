@@ -1,0 +1,11 @@
+namespace JewelCraft.API.Models.Entities;
+
+public class JewelleryType
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string IconUrl { get; set; } = string.Empty;
+
+    public ICollection<SavedDesign> SavedDesigns { get; set; } = new List<SavedDesign>();
+}

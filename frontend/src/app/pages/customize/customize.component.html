@@ -1,0 +1,191 @@
+<!-- Customization Wizard Template with all 7 steps, 3D preview, and pricing -->
+<div class="customize-page">
+  <div class="wizard-panel">
+    <!-- Step Progress -->
+    <div class="step-progress">
+      <div class="step-dot" *ngFor="let s of [1,2,3,4,5,6,7]"
+           [class.active]="currentStep === s"
+           [class.completed]="currentStep > s"
+           (click)="goToStep(s)">{{ s }}</div>
+      <div class="step-line">
+        <div class="step-line-fill" [style.width.%]="((currentStep-1)/6)*100"></div>
+      </div>
+    </div>
+
+    <!-- Step 1: Type -->
+    <div class="step-content" *ngIf="currentStep===1">
+      <h2>Choose Jewellery Type</h2>
+      <p class="step-desc">What would you like to create?</p>
+      <div class="option-grid">
+        <div class="option-card" *ngFor="let type of jewelleryTypes"
+             [class.selected]="selectedType?.id===type.id" (click)="selectType(type)">
+          <span class="option-icon">{{typeIcons[type.name]||'💎'}}</span>
+          <h3>{{type.name}}</h3><p>{{type.description}}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Material -->
+    <div class="step-content" *ngIf="currentStep===2">
+      <h2>Select Material</h2>
+      <p class="step-desc">Choose the metal for your {{selectedType?.name?.toLowerCase()}}</p>
+      <div class="option-grid material-grid">
+        <div class="option-card material-card" *ngFor="let mat of materials"
+             [class.selected]="selectedMaterial?.id===mat.id" (click)="selectMaterial(mat)">
+          <div class="color-swatch" [style.background]="mat.colorHex"></div>
+          <h3>{{mat.name}}</h3>
+          <p class="price-small">${{mat.pricePerGram}}/gram</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Shape -->
+    <div class="step-content" *ngIf="currentStep===3">
+      <h2>Choose Style</h2>
+      <p class="step-desc">Select a shape for your {{selectedType?.name?.toLowerCase()}}</p>
+      <div class="option-grid shape-grid">
+        <div class="option-card shape-card" *ngFor="let shape of shapeOptions"
+             [class.selected]="selectedShape===shape" (click)="selectShape(shape)">
+          <h3>{{shape}}</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Stone -->
+    <div class="step-content" *ngIf="currentStep===4">
+      <h2>Add Gemstone</h2>
+      <p class="step-desc">Optional — embellish your design</p>
+      <div class="option-card" [class.selected]="!selectedStone" (click)="selectStone(null)" style="margin-bottom:1rem;text-align:center">
+        <h3>No Stone</h3><p>Keep it simple</p>
+      </div>
+      <div class="option-grid stone-grid">
+        <div class="option-card stone-card" *ngFor="let stone of stones"
+             [class.selected]="selectedStone?.id===stone.id" (click)="selectStone(stone)">
+          <div class="stone-colors"><span class="stone-dot" *ngFor="let c of stone.colorOptions.slice(0,3)" [style.background]="c"></span></div>
+          <h3>{{stone.name}}</h3><span class="badge">{{stone.type}}</span>
+          <p class="price-small">${{stone.basePricePerCarat}}/ct</p>
+        </div>
+      </div>
+      <div class="stone-options" *ngIf="selectedStone">
+        <div class="form-group">
+          <label class="form-label">Size ({{stoneSize}} ct)</label>
+          <input type="range" [(ngModel)]="stoneSize" (ngModelChange)="updatePricing()" min="0.25" max="5" step="0.25" style="width:100%">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Color</label>
+          <div class="color-picker">
+            <span class="color-option" *ngFor="let c of selectedStone.colorOptions"
+                  [style.background]="c" [class.selected]="stoneColor===c" (click)="stoneColor=c"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Placement</label>
+          <select class="form-input" [(ngModel)]="stonePlacement">
+            <option *ngFor="let p of stonePlacements" [value]="p">{{p}}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5: Size -->
+    <div class="step-content" *ngIf="currentStep===5">
+      <h2>{{getSizeLabel()}}</h2>
+      <p class="step-desc">Choose the perfect fit</p>
+      <div class="size-grid">
+        <div class="size-option" *ngFor="let s of getSizeOptions()"
+             [class.selected]="selectedSize===s.value"
+             (click)="selectedSize=s.value;onSizeChange()">{{s.label}}</div>
+      </div>
+    </div>
+
+    <!-- Step 6: Engraving -->
+    <div class="step-content" *ngIf="currentStep===6">
+      <h2>Add Engraving</h2>
+      <p class="step-desc">Personalize with text (optional)</p>
+      <div class="form-group">
+        <label class="form-label">Engraving Text</label>
+        <input type="text" class="form-input" [(ngModel)]="engravingText"
+               (ngModelChange)="onEngravingChange()" [maxlength]="getMaxEngravingChars()"
+               placeholder="Names, dates, messages...">
+        <span class="text-sm text-muted">{{engravingText.length}}/{{getMaxEngravingChars()}}</span>
+      </div>
+      <div class="form-group" *ngIf="engravingText">
+        <label class="form-label">Font Style</label>
+        <div class="font-options">
+          <div class="font-option" *ngFor="let f of engravingFonts"
+               [class.selected]="engravingFont===f" (click)="engravingFont=f">
+            <span class="font-name">{{f}}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 7: Fingerprint + Final Actions -->
+    <div class="step-content" *ngIf="currentStep===7">
+      <h2>Fingerprint Engraving</h2>
+      <p class="step-desc">Upload a fingerprint image (optional)</p>
+      <div class="upload-area" *ngIf="!fingerprintPreview" (click)="fileInput.click()">
+        <input #fileInput type="file" accept="image/jpeg,image/png" (change)="onFingerprintUpload($event)" hidden>
+        <span class="upload-icon">🖐️</span>
+        <p>Click to upload</p><span class="text-sm text-muted">JPG/PNG, max 5MB</span>
+      </div>
+      <div class="fingerprint-preview" *ngIf="fingerprintPreview">
+        <img [src]="fingerprintPreview" alt="Fingerprint"><button class="btn btn-ghost btn-sm" (click)="removeFingerprint()">✕ Remove</button>
+      </div>
+      <div class="success-banner" *ngIf="saveSuccess" style="margin-top:1.5rem">✅ {{saveSuccess}}</div>
+      <div class="final-actions" style="margin-top:2rem">
+        <button class="btn btn-primary btn-lg" style="width:100%" (click)="saveAndAddToCart()"
+                [disabled]="saving||!selectedType||!selectedMaterial||!selectedShape">
+          {{saving?'Saving...':'🛒 Add to Cart'}}</button>
+        <button class="btn btn-outline" style="width:100%;margin-top:.75rem" (click)="saveDesign()"
+                [disabled]="saving||!selectedType||!selectedMaterial||!selectedShape">💾 Save Design</button>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="step-nav" *ngIf="currentStep<7">
+      <button class="btn btn-ghost" (click)="prevStep()" *ngIf="currentStep>1">← Back</button>
+      <div style="flex:1"></div>
+      <button class="btn btn-primary" (click)="nextStep()" [disabled]="!canProceed()">Next →</button>
+    </div>
+    <div class="step-nav" *ngIf="currentStep===7">
+      <button class="btn btn-ghost" (click)="prevStep()">← Back</button>
+    </div>
+  </div>
+
+  <!-- Right Panel: Preview & Pricing -->
+  <div class="preview-panel">
+    <div class="preview-canvas">
+      <div class="preview-placeholder">
+        <span class="jewellery-emoji">{{selectedType?typeIcons[selectedType.name]:'💎'}}</span>
+        <p class="text-muted text-sm">{{selectedType?selectedType.name+' Preview':'Select a type'}}</p>
+        <div class="material-indicator" *ngIf="selectedMaterial">
+          <div class="material-dot" [style.background]="selectedMaterial.colorHex"></div>
+          <span>{{selectedMaterial.name}}</span>
+        </div>
+      </div>
+    </div>
+    <!-- Design Summary -->
+    <div class="design-summary" *ngIf="selectedType">
+      <h3>Your Design</h3>
+      <div class="summary-item" *ngIf="selectedType"><span class="summary-label">Type</span><span>{{selectedType.name}}</span></div>
+      <div class="summary-item" *ngIf="selectedMaterial"><span class="summary-label">Material</span><span>{{selectedMaterial.name}}</span></div>
+      <div class="summary-item" *ngIf="selectedShape"><span class="summary-label">Style</span><span>{{selectedShape}}</span></div>
+      <div class="summary-item" *ngIf="selectedStone"><span class="summary-label">Stone</span><span>{{selectedStone.name}} ({{stoneSize}}ct)</span></div>
+      <div class="summary-item" *ngIf="engravingText"><span class="summary-label">Engraving</span><span>"{{engravingText}}"</span></div>
+    </div>
+    <!-- Pricing -->
+    <div class="pricing-panel" *ngIf="pricing">
+      <h3>Price Breakdown</h3>
+      <div class="price-row"><span>Base Crafting</span><span>${{pricing.baseCost.toFixed(2)}}</span></div>
+      <div class="price-row"><span>Material</span><span>${{pricing.materialCost.toFixed(2)}}</span></div>
+      <div class="price-row" *ngIf="pricing.shapeMultiplierCost>0"><span>Design Complexity</span><span>${{pricing.shapeMultiplierCost.toFixed(2)}}</span></div>
+      <div class="price-row" *ngIf="pricing.stoneCost>0"><span>Gemstone</span><span>${{pricing.stoneCost.toFixed(2)}}</span></div>
+      <div class="price-row" *ngIf="pricing.engravingCost>0"><span>Engraving</span><span>${{pricing.engravingCost.toFixed(2)}}</span></div>
+      <div class="price-row" *ngIf="pricing.fingerprintCost>0"><span>Fingerprint</span><span>${{pricing.fingerprintCost.toFixed(2)}}</span></div>
+      <div class="divider"></div>
+      <div class="price-row total"><span>Total</span><span class="price">${{pricing.totalPrice.toFixed(2)}}</span></div>
+    </div>
+    <div class="pricing-loading flex-center gap-sm" *ngIf="pricingLoading"><div class="spinner"></div></div>
+  </div>
+</div>

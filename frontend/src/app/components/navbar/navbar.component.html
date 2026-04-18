@@ -1,0 +1,48 @@
+<!-- Navigation Bar -->
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="nav-container">
+    <!-- Brand Logo -->
+    <a routerLink="/" class="nav-brand">
+      <span class="brand-icon">💎</span>
+      <span class="brand-text">Jewel<span class="brand-accent">Craft</span></span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <div class="nav-links" [class.active]="mobileMenuOpen">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"
+         (click)="mobileMenuOpen = false">Home</a>
+      <a routerLink="/customize" routerLinkActive="active"
+         (click)="mobileMenuOpen = false">Design</a>
+
+      <!-- Authenticated User Links -->
+      <ng-container *ngIf="currentUser">
+        <a routerLink="/dashboard" routerLinkActive="active"
+           (click)="mobileMenuOpen = false">Dashboard</a>
+        <a routerLink="/cart" routerLinkActive="active" class="cart-link"
+           (click)="mobileMenuOpen = false">
+          Cart
+          <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+        </a>
+      </ng-container>
+
+      <!-- Auth Actions -->
+      <div class="nav-auth">
+        <ng-container *ngIf="!currentUser">
+          <a routerLink="/login" class="btn btn-ghost btn-sm"
+             (click)="mobileMenuOpen = false">Sign In</a>
+          <a routerLink="/register" class="btn btn-primary btn-sm"
+             (click)="mobileMenuOpen = false">Register</a>
+        </ng-container>
+        <ng-container *ngIf="currentUser">
+          <span class="user-greeting">Hi, {{ currentUser.firstName }}</span>
+          <button class="btn btn-ghost btn-sm" (click)="logout()">Logout</button>
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Mobile Hamburger Button -->
+    <button class="mobile-toggle" (click)="toggleMenu()" [attr.aria-label]="'Toggle menu'">
+      <span class="hamburger" [class.open]="mobileMenuOpen"></span>
+    </button>
+  </div>
+</nav>
