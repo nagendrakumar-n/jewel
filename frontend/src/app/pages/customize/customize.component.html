@@ -156,14 +156,17 @@
   <!-- Right Panel: Preview & Pricing -->
   <div class="preview-panel">
     <div class="preview-canvas">
-      <div class="preview-placeholder">
-        <span class="jewellery-emoji">{{selectedType?typeIcons[selectedType.name]:'💎'}}</span>
-        <p class="text-muted text-sm">{{selectedType?selectedType.name+' Preview':'Select a type'}}</p>
-        <div class="material-indicator" *ngIf="selectedMaterial">
-          <div class="material-dot" [style.background]="selectedMaterial.colorHex"></div>
-          <span>{{selectedMaterial.name}}</span>
-        </div>
-      </div>
+      <app-jewellery-3d-preview
+        [jewelleryType]="selectedType?.name || ''"
+        [materialColor]="selectedMaterial?.colorHex || '#C9A96E'"
+        [materialName]="selectedMaterial?.name || ''"
+        [shapeStyle]="selectedShape"
+        [stoneColor]="stoneColor"
+        [hasStone]="!!selectedStone"
+        [stoneSize]="stoneSize"
+        [engravingText]="engravingText"
+        [hasFingerprint]="!!fingerprintFile">
+      </app-jewellery-3d-preview>
     </div>
     <!-- Design Summary -->
     <div class="design-summary" *ngIf="selectedType">

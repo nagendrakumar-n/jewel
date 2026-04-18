@@ -1,0 +1,5 @@
+/.vs
+/frontend/.angular
+/frontend/node_modules
+/backend/JewelCraft.API/bin
+/backend/JewelCraft.API/obj

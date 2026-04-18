@@ -18,9 +18,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
+import { forkJoin } from 'rxjs';
 import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
+import { Jewellery3DPreviewComponent } from '../../components/jewellery-3d-preview/jewellery-3d-preview.component';
 import {
   JewelleryType, Material, Stone,
   PricingRequest, PricingResponse,
@@ -31,7 +33,7 @@ import {
 @Component({
   selector: 'app-customize',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, Jewellery3DPreviewComponent],
   templateUrl: './customize.component.html',
   styleUrls: ['./customize.component.css']
 })
@@ -85,14 +87,63 @@ export class CustomizeComponent implements OnInit {
   constructor(
     private apiService: ApiService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {}
 
   ngOnInit(): void {
     // Load catalog data from backend in parallel
-    this.apiService.getJewelleryTypes().subscribe(types => this.jewelleryTypes = types);
-    this.apiService.getMaterials().subscribe(materials => this.materials = materials);
-    this.apiService.getStones().subscribe(stones => this.stones = stones);
+    forkJoin({
+      types: this.apiService.getJewelleryTypes(),
+      materials: this.apiService.getMaterials(),
+      stones: this.apiService.getStones()
+    }).subscribe(({ types, materials, stones }) => {
+      this.jewelleryTypes = types;
+      this.materials = materials;
+      this.stones = stones;
+
+      // Check if we are editing an existing design
+      this.route.paramMap.subscribe(params => {
+        const id = params.get('id');
+        if (id) {
+          this.loadDesign(parseInt(id, 10));
+        }
+      });
+    });
+  }
+
+  /** Load an existing design and populate the wizard state */
+  loadDesign(id: number): void {
+    this.apiService.getDesign(id).subscribe({
+      next: (design) => {
+        this.selectedType = this.jewelleryTypes.find(t => t.id === design.jewelleryTypeId) || null;
+        if (this.selectedType) {
+          this.shapeOptions = SHAPE_OPTIONS[this.selectedType.name] || [];
+        }
+        this.selectedMaterial = this.materials.find(m => m.id === design.materialId) || null;
+        this.selectedShape = design.shapeStyle;
+        this.selectedSize = design.size;
+        
+        if (design.stoneId) {
+          this.selectedStone = this.stones.find(s => s.id === design.stoneId) || null;
+          this.stoneSize = design.stoneSize || 0.5;
+          this.stoneColor = design.stoneColor || (this.selectedStone?.colorOptions[0] || '');
+          this.stonePlacement = design.stonePlacement || 'Center';
+        }
+        
+        this.engravingText = design.engravingText || '';
+        this.engravingFont = design.engravingFont || 'Script';
+        
+        // Jump to the end to view the full design
+        this.currentStep = 7;
+        this.updatePricing();
+      },
+      error: () => {
+        console.error('Failed to load design', id);
+        alert('Could not load the requested design.');
+        this.router.navigate(['/customize']);
+      }
+    });
   }
 
   // ── Step Navigation ──
